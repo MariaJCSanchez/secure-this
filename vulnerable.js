@@ -21,8 +21,8 @@ db.serialize(() => {
 app.post('/login', (req, res) => {
     const { username, password } = req.body;
 
-    const query = `SELECT * FROM users WHERE username = '${username}' AND password = '${password}'`; // ⚠️ UNSAFE: SQL Injection risk
-    db.get(query, (err, row) => {
+    const query = "SELECT * FROM users WHERE username = ? AND password = ?"; // SAFE: Parameterized query prevents SQL injection
+    db.get(query, [username, password], (err, row) => {
         if (row) {
             res.send(`Welcome, ${row.username}!`);
         } else {
